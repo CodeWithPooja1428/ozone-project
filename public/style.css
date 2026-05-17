@@ -1,0 +1,219 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f4f8;
+    color: #333;
+    min-height: 100vh;
+}
+
+.header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    color: white;
+    padding: 28px 20px 20px;
+    text-align: center;
+}
+.header h1 { font-size: 2rem; font-weight: 700; letter-spacing: 1px; }
+.subtitle   { margin-top: 6px; font-size: 0.95rem; opacity: 0.75; }
+
+/* ── Tabs ── */
+.tabs {
+    display: flex;
+    background: #fff;
+    border-bottom: 2px solid #e0e0e0;
+    padding: 0 20px;
+}
+.tab-btn {
+    padding: 14px 24px;
+    border: none;
+    background: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #777;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+}
+.tab-btn:hover  { color: #0f3460; }
+.tab-btn.active { color: #0f3460; border-bottom-color: #0f3460; }
+
+.tab-content         { display: none; }
+.tab-content.active  { display: block; }
+
+/* ── Search ── */
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 16px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.search-container input {
+    width: 320px; padding: 11px 16px;
+    border: 2px solid #ddd; border-radius: 8px;
+    font-size: 1rem; outline: none; transition: border-color 0.2s;
+}
+.search-container input:focus { border-color: #0f3460; }
+.search-container button {
+    padding: 11px 24px; background: #0f3460; color: white;
+    border: none; border-radius: 8px; font-size: 1rem;
+    cursor: pointer; transition: background 0.2s;
+}
+.search-container button:hover { background: #1a5276; }
+
+/* ── Legend ── */
+.legend {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    align-items: center; gap: 8px;
+    padding: 12px 16px; background: #fff; border-bottom: 1px solid #eee;
+}
+.legend-title { font-weight: 600; font-size: 0.85rem; color: #555; margin-right: 4px; }
+.badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; color: white; }
+.badge.good           { background: #00b050; }
+.badge.moderate       { background: #ffbf00; color: #333; }
+.badge.sensitive      { background: #ff7e00; }
+.badge.unhealthy      { background: #ff0000; }
+.badge.very-unhealthy { background: #7d0067; }
+.badge.hazardous      { background: #7e0023; }
+
+/* ── Map ── */
+#map { height: 420px; width: 100%; border-top: 3px solid #0f3460; }
+
+/* ── Results ── */
+#result { max-width: 860px; margin: 24px auto; padding: 0 16px 40px; }
+#result h3 {
+    font-size: 1.2rem; margin-bottom: 16px; color: #0f3460;
+    border-bottom: 2px solid #e0e0e0; padding-bottom: 8px;
+}
+.station-card {
+    background: white; border-radius: 10px; padding: 16px 20px;
+    margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 12px; border-left: 5px solid #ccc;
+}
+.station-card.good           { border-left-color: #00b050; }
+.station-card.moderate       { border-left-color: #ffbf00; }
+.station-card.sensitive      { border-left-color: #ff7e00; }
+.station-card.unhealthy      { border-left-color: #ff0000; }
+.station-card.very-unhealthy { border-left-color: #7d0067; }
+.station-card.hazardous      { border-left-color: #7e0023; }
+
+.station-name    { font-weight: 600; font-size: 1rem; margin-bottom: 6px; color: #1a1a2e; }
+.station-sensors { font-size: 0.88rem; color: #555; line-height: 1.6; }
+
+.aqi-badge { padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; color: white; white-space: nowrap; align-self: center; }
+.aqi-badge.good           { background: #00b050; }
+.aqi-badge.moderate       { background: #ffbf00; color: #333; }
+.aqi-badge.sensitive      { background: #ff7e00; }
+.aqi-badge.unhealthy      { background: #ff0000; }
+.aqi-badge.very-unhealthy { background: #7d0067; }
+.aqi-badge.hazardous      { background: #7e0023; }
+
+.status-msg { text-align: center; padding: 20px; font-size: 1rem; color: #555; }
+
+.popup-good           { color: #00b050; font-weight: bold; }
+.popup-moderate       { color: #cc9900; font-weight: bold; }
+.popup-sensitive      { color: #ff7e00; font-weight: bold; }
+.popup-unhealthy      { color: #ff0000; font-weight: bold; }
+.popup-very-unhealthy { color: #7d0067; font-weight: bold; }
+.popup-hazardous      { color: #7e0023; font-weight: bold; }
+
+/* ── Activity Advisor ── */
+.activity-container {
+    max-width: 860px; margin: 30px auto; padding: 0 16px 60px;
+}
+.section-title    { font-size: 1.4rem; font-weight: 700; color: #0f3460; margin-bottom: 6px; }
+.section-subtitle { font-size: 0.95rem; color: #666; margin-bottom: 24px; }
+
+.advisor-form {
+    background: white; border-radius: 12px;
+    padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    margin-bottom: 24px;
+}
+.form-row       { margin-bottom: 20px; }
+.form-row label { display: block; font-weight: 600; margin-bottom: 10px; color: #333; font-size: 0.95rem; }
+.form-row input[type="text"] {
+    width: 100%; padding: 11px 16px;
+    border: 2px solid #ddd; border-radius: 8px;
+    font-size: 1rem; outline: none; transition: border-color 0.2s;
+}
+.form-row input[type="text"]:focus { border-color: #0f3460; }
+
+.activity-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+}
+.activity-option {
+    padding: 12px 10px; border: 2px solid #e0e0e0;
+    border-radius: 10px; text-align: center; cursor: pointer;
+    font-size: 0.9rem; font-weight: 500; transition: all 0.2s;
+    background: #fafafa;
+}
+.activity-option:hover   { border-color: #0f3460; background: #eef2ff; }
+.activity-option.selected { border-color: #0f3460; background: #0f3460; color: white; }
+
+.health-grid {
+    display: flex; flex-wrap: wrap; gap: 12px;
+}
+.health-option {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border: 2px solid #e0e0e0;
+    border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+    background: #fafafa; transition: all 0.2s;
+}
+.health-option:hover { border-color: #ff7e00; background: #fff5ee; }
+.health-option input { cursor: pointer; }
+
+.check-btn {
+    width: 100%; padding: 13px;
+    background: #0f3460; color: white;
+    border: none; border-radius: 10px;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s; margin-top: 6px;
+}
+.check-btn:hover { background: #1a5276; }
+
+/* ── Recommendation Card ── */
+.rec-card {
+    background: white; border-radius: 12px;
+    padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-left: 6px solid #ccc;
+}
+.rec-card.rec-good { border-left-color: #00b050; }
+.rec-card.rec-warn { border-left-color: #ff7e00; }
+.rec-card.rec-bad  { border-left-color: #ff0000; }
+
+.rec-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+.rec-icon   { font-size: 2rem; line-height: 1; }
+.rec-title  { font-size: 1.1rem; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+.rec-meta   { font-size: 0.85rem; color: #666; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+.sensitive-note {
+    background: #fff5ee; border: 1px solid #ff7e00;
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 0.88rem; color: #cc5500;
+    margin-bottom: 14px;
+}
+
+.rec-tips { list-style: none; margin-bottom: 20px; }
+.rec-tips li {
+    padding: 7px 0 7px 24px; position: relative;
+    font-size: 0.92rem; color: #444;
+    border-bottom: 1px solid #f0f0f0;
+}
+.rec-tips li::before { content: "→"; position: absolute; left: 0; color: #0f3460; font-weight: bold; }
+
+.activity-alternatives { margin-top: 4px; }
+.activity-alternatives strong { font-size: 0.92rem; color: #333; display: block; margin-bottom: 12px; }
+
+.time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.time-slot  {
+    text-align: center; padding: 12px 8px;
+    border-radius: 10px; font-size: 0.85rem;
+    font-weight: 600; line-height: 1.5;
+}
+.time-slot small     { font-weight: 400; font-size: 0.75rem; display: block; margin-top: 2px; }
+.good-slot { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+.bad-slot  { background: #fce4ec; color: #c62828; border: 1px solid #ef9a9a; }

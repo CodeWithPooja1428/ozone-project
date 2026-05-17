@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O-Zone Air Quality Monitor</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>🌍 O-Zone Air Quality Monitor</h1>
+        <p class="subtitle">Real-time air quality data &amp; outdoor activity recommendations</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('aqi')">🔍 Check AQI</button>
+        <button class="tab-btn" onclick="switchTab('activity')">🏃 Activity Advisor</button>
+    </div>
+
+    <!-- AQI Tab -->
+    <div id="tab-aqi" class="tab-content active">
+        <div class="search-container">
+            <input type="text" id="city" placeholder="Enter a city name..." onkeydown="if(event.key==='Enter') getAQI()">
+            <button onclick="getAQI()">Check AQI</button>
+        </div>
+        <div class="legend">
+            <span class="legend-title">AQI Legend:</span>
+            <span class="badge good">Good</span>
+            <span class="badge moderate">Moderate</span>
+            <span class="badge sensitive">Unhealthy for Sensitive</span>
+            <span class="badge unhealthy">Unhealthy</span>
+            <span class="badge very-unhealthy">Very Unhealthy</span>
+            <span class="badge hazardous">Hazardous</span>
+        </div>
+        <div id="map"></div>
+        <div id="result"></div>
+    </div>
+
+    <!-- Activity Advisor Tab -->
+    <div id="tab-activity" class="tab-content">
+        <div class="activity-container">
+            <h2 class="section-title">🏃 Outdoor Activity Advisor</h2>
+            <p class="section-subtitle">Find out if air quality is safe for your planned outdoor activity</p>
+
+            <div class="advisor-form">
+                <div class="form-row">
+                    <label>📍 Your Location</label>
+                    <input type="text" id="act-city" placeholder="Enter your city...">
+                </div>
+                <div class="form-row">
+                    <label>🏅 Activity</label>
+                    <div class="activity-grid">
+                        <div class="activity-option" onclick="selectActivity(this, 'Walking')">🚶 Walking</div>
+                        <div class="activity-option" onclick="selectActivity(this, 'Running')">🏃 Running</div>
+                        <div class="activity-option" onclick="selectActivity(this, 'Cycling')">🚴 Cycling</div>
+                        <div class="activity-option" onclick="selectActivity(this, 'Outdoor Yoga')">🧘 Outdoor Yoga</div>
+                        <div class="activity-option" onclick="selectActivity(this, 'Hiking')">🥾 Hiking</div>
+                        <div class="activity-option" onclick="selectActivity(this, 'Playing Sports')">⚽ Playing Sports</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label>👤 Health Profile (optional)</label>
+                    <div class="health-grid">
+                        <label class="health-option"><input type="checkbox" id="h-asthma"> 🫁 Asthma</label>
+                        <label class="health-option"><input type="checkbox" id="h-elderly"> 👴 Elderly (65+)</label>
+                        <label class="health-option"><input type="checkbox" id="h-child"> 👶 Child (under 12)</label>
+                        <label class="health-option"><input type="checkbox" id="h-heart"> ❤️ Heart Condition</label>
+                    </div>
+                </div>
+                <button class="check-btn" onclick="checkActivity()">Get Recommendation</button>
+            </div>
+
+            <div id="activity-result"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
